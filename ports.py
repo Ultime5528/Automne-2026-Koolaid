@@ -13,9 +13,10 @@ Order port numbers, ex:
 
 
 class CAN(Immutable):
-   arm_motor = 1
-   slide_motor = 2
-
+    arm_motor = 1
+    slide_motor = 2
+    drivetrain_motor_left = 3
+    drivetrain_motor_right = 4
 class PWM(Immutable):
     grabber_motor = 1
 
