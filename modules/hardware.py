@@ -1,9 +1,8 @@
 import commands2
 from wpilib import PowerDistribution
 
-
-
-
+from commands.drivetrain.drive import Drive
+from subsystems.drivetrain import Drivetrain
 from subsystems.grabber import Grabber
 from subsystems.arm import Arm
 from ultime.module import Module
@@ -23,8 +22,9 @@ class HardwareModule(Module):
 
         self.grabber = self.addSubsystem(Grabber())
         self.arm = self.addSubsystem(Arm())
+        self.drivetrain = self.addSubsystem(Drivetrain())
 
-
+        self.drivetrain.setDefaultCommand(Drive(self.drivetrain, self.controller))
 
 
         self.pdp = PowerDistribution()

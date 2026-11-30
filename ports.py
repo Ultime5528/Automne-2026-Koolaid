@@ -19,12 +19,16 @@ class CAN(Immutable):
     drivetrain_motor_right = 4
 class PWM(Immutable):
     grabber_motor = 1
-
+    drivetrain_motor_right = 2
+    drivetrain_motor_left = 3
 
 class DIO(Immutable):
     arm_switch_up = 1
     arm_switch_down = 2
     grab_switch = 3
+    drivetrain_encodor_a = 4
+    drivetrain_encoder_b = 5
+
 
 
 class PDP(Immutable):
