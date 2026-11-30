@@ -23,7 +23,7 @@ class Arm(Subsystem):
         self._switch_up = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_up)
         self._switch_down = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_down)
 
-    def move_up_arm(self):
+    def move_up(self):
         self._motor.set(self.speed_up)
 
     def logValues(self):
@@ -37,10 +37,10 @@ class Arm(Subsystem):
     def is_down(self) -> bool:
         return self._switch_down.isPressed()
 
-    def move_down_arm(self):
+    def move_down(self):
         self._motor.set(self.speed_down)
 
-    def maintain_arm(self):
+    def maintain(self):
         self._motor.set(self.speed_maintain)
 
     def stop(self):

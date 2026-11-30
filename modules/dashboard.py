@@ -7,8 +7,9 @@ from pathplannerlib.path import PathPlannerPath
 from wpilib import SmartDashboard
 from wpimath.geometry import Pose2d
 
-
+from commands.arm.maintain import Maintain
 from commands.grabber.grab import Grab
+from commands.grabber.maintain_grab import MaintainGrab
 from commands.grabber.ungrab import Ungrab
 from commands.arm.arise import Arise
 from commands.arm.descend import Descend
@@ -48,11 +49,13 @@ class DashboardModule(Module):
         putCommandOnDashboard("Arm", Arise(hardware.arm))
         putCommandOnDashboard("Arm", Descend(hardware.arm))
         putCommandOnDashboard("Arm", Release(hardware.arm))
+        putCommandOnDashboard("Arm", Maintain(hardware.arm))
         """
         Grabber
         """
         putCommandOnDashboard("Grabber", Grab(hardware.grabber))
         putCommandOnDashboard("Grabber", Ungrab(hardware.grabber))
+        putCommandOnDashboard("Grabber", MaintainGrab(hardware.grabber))
 
         """
         Hugger
