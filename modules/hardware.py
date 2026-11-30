@@ -6,6 +6,7 @@ from wpilib import PowerDistribution
 
 from subsystems.grabber import Grabber
 from subsystems.arm import Arm
+from subsystems.slider import Slider
 from ultime.module import Module
 from ultime.subsystem import Subsystem
 
@@ -23,7 +24,7 @@ class HardwareModule(Module):
 
         self.grabber = self.addSubsystem(Grabber())
         self.arm = self.addSubsystem(Arm())
-
+        self.slider = self.addSubsystem(Slider())
 
 
 

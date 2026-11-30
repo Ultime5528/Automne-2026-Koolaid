@@ -15,12 +15,9 @@ class Arm(Subsystem):
     speed_maintain = autoproperty(0.06)
     def __init__(self):
         super().__init__()
-        self._motor = rev.SparkFlex(
-             ports.CAN.arm_motor, rev.SparkFlex.MotorType.kBrushless
-             )
+        self._motor = rev.SparkFlex(ports.CAN.arm_motor, rev.SparkFlex.MotorType.kBrushless)
         self.switch_up = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_up)
         self.switch_down = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_down)
-
 
 
     def rise(self):
