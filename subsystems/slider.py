@@ -5,7 +5,6 @@ import ports
 from ultime.subsystem import Subsystem
 from ultime.autoproperty import autoproperty
 
-from ultime.subsystem import Subsystem
 from ultime.switch import Switch
 
 
@@ -17,8 +16,6 @@ class Slider(Subsystem):
         self._motor = rev.SparkFlex(
              ports.CAN.slide_motor, rev.SparkFlex.MotorType.kBrushless
              )
-        self.switch_up = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_up)
-        self.switch_down = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_down)
 
 
 
