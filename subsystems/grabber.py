@@ -18,7 +18,7 @@ class Grabber(Subsystem):
         super().__init__()
 
         self._motor = self._motor = rev.SparkMax(
-            ports.CAN.slide_motor, rev.SparkMax.MotorType.kBrushless
+            ports.CAN.grabber_motor, rev.SparkMax.MotorType.kBrushless
         )
         self.switch = Switch(Switch.Type.NormallyOpen, ports.DIO.grab_switch)
     def logValues(self):

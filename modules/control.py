@@ -1,4 +1,12 @@
+from commands.arm.arise import Arise
+from commands.arm.descend import Descend
+from commands.funnel.close import CloseFunnel
 from commands.funnel.open import OpenFunnel
+from commands.grabber.grab import Grab
+from commands.grabber.maintain_grab import MaintainGrab
+from commands.grabber.ungrab import Ungrab
+from commands.slider.slide_left import SlideLeft
+from commands.slider.slide_right import SlideRight
 from modules.hardware import HardwareModule
 from ultime.module import Module
 
@@ -10,7 +18,16 @@ class ControlModule(Module):
     ):
         super().__init__()
 
-        hardware.controller.button(6).onTrue(OpenFunnel(hardware.funnel))
+        hardware.controller.rightBumper().onTrue(OpenFunnel(hardware.funnel))
+        hardware.controller.leftBumper().onTrue(CloseFunnel(hardware.funnel))
+        hardware.controller.b().whileTrue(SlideRight(hardware.slider))
+        hardware.controller.x().whileTrue(SlideLeft(hardware.slider))
+        hardware.controller.povRight().onTrue(Grab(hardware.grabber))
+        hardware.controller.povLeft().onTrue(Ungrab(hardware.grabber))
+        hardware.controller.a().onTrue(MaintainGrab(hardware.grabber))
+        hardware.controller.povUp().onTrue(Arise(hardware.arm))
+        hardware.controller.povDown().onTrue(Descend(hardware.arm))
+
 
         # """
         # Pilot's buttons

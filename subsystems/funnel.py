@@ -16,7 +16,7 @@ class Funnel(Subsystem):
 
     def logValues(self):
         super().logValues()
-        self.log("position", self.angle())
+        self.log("position", self.get_angle())
 
     def open(self):
         self._servo.setAngle(self.angle_open)

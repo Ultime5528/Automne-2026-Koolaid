@@ -8,14 +8,15 @@ from wpilib import SmartDashboard
 from wpimath.geometry import Pose2d
 
 from commands.arm.maintain import Maintain
+from commands.drivetrain.drive import Drive
 from commands.grabber.grab import Grab
 from commands.grabber.maintain_grab import MaintainGrab
 from commands.grabber.ungrab import Ungrab
 from commands.arm.arise import Arise
 from commands.arm.descend import Descend
 from commands.arm.release import Release
-from commands.funnel.open import Open
-from commands.funnel.close import Close
+from commands.funnel.open import OpenFunnel
+from commands.funnel.close import CloseFunnel
 from commands.slider.slide_left import SlideLeft
 from commands.slider.slide_right import SlideRight
 from commands.guide import ManualMoveGuide, ResetGuide, MoveGuide
@@ -45,7 +46,7 @@ class DashboardModule(Module):
         """
         Drivetrain
         """
-        # putCommandOnDashboard("Drivetrain", ResetGyro(hardware.drivetrain, ))
+        putCommandOnDashboard("Joystick", Drive(hardware.drivetrain, hardware.controller))
 
         """
         Arm
@@ -69,8 +70,8 @@ class DashboardModule(Module):
         """
         Funnel
         """
-        putCommandOnDashboard("Funnel", Open(hardware.funnel))
-        putCommandOnDashboard("Funnel", Close(hardware.funnel))
+        putCommandOnDashboard("Funnel", OpenFunnel(hardware.funnel))
+        putCommandOnDashboard("Funnel", CloseFunnel(hardware.funnel))
 
         """
         Pivot
