@@ -2,8 +2,11 @@ import commands2
 from wpilib import PowerDistribution
 
 from subsystems.funnel import Funnel
+from commands.arm.maintain import Maintain
+from commands.grabber.maintain_grab import MaintainGrab
 from subsystems.grabber import Grabber
 from subsystems.arm import Arm
+from subsystems.slider import Slider
 from ultime.module import Module
 from ultime.subsystem import Subsystem
 
@@ -18,9 +21,12 @@ class HardwareModule(Module):
         self.panel_2 = commands2.button.CommandJoystick(2)
 
         self.grabber = self.addSubsystem(Grabber())
-        self.arm = self.addSubsystem(Arm())
+        self.grabber.setDefaultCommand(MaintainGrab(self.grabber))
+        self.slider = self.addSubsystem(Slider())
         self.funnel = self.addSubsystem(Funnel())
 
+        self.arm = self.addSubsystem(Arm())
+        self.arm.setDefaultCommand(Maintain(self.arm))
         self.pdp = PowerDistribution()
 
     def addSubsystem[T: Subsystem](self, subsystem: T) -> T:

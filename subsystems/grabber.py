@@ -1,3 +1,4 @@
+import rev
 import wpilib
 
 import ports
@@ -9,15 +10,23 @@ from ultime.switch import Switch
 
 
 class Grabber(Subsystem):
-    speed_grab = autoproperty(10.5)
-    speed_ungrab = autoproperty(10.0)
+    speed_grab = autoproperty(0.2)
+    speed_ungrab = autoproperty(-0.1)
     speed_maintain = autoproperty(0.06)
 
     def __init__(self):
         super().__init__()
 
-        self._motor = wpilib.VictorSP(ports.PWM.grabber_motor)
+        self._motor = self._motor = rev.SparkMax(
+            ports.CAN.slide_motor, rev.SparkMax.MotorType.kBrushless
+        )
         self.switch = Switch(Switch.Type.NormallyOpen, ports.DIO.grab_switch)
+    def logValues(self):
+        super().logValues()
+        self.log("have_grabbed", self.have_grabbed())
+
+    def have_grabbed(self):
+        return self.switch.isPressed()
 
     def grab_cylinder(self):
         self._motor.set(self.speed_grab)

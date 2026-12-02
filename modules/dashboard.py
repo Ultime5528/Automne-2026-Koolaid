@@ -7,14 +7,17 @@ from pathplannerlib.path import PathPlannerPath
 from wpilib import SmartDashboard
 from wpimath.geometry import Pose2d
 
-
+from commands.arm.maintain import Maintain
 from commands.grabber.grab import Grab
+from commands.grabber.maintain_grab import MaintainGrab
 from commands.grabber.ungrab import Ungrab
 from commands.arm.arise import Arise
 from commands.arm.descend import Descend
 from commands.arm.release import Release
 from commands.funnel.open import Open
 from commands.funnel.close import Close
+from commands.slider.slide_left import SlideLeft
+from commands.slider.slide_right import SlideRight
 from commands.guide import ManualMoveGuide, ResetGuide, MoveGuide
 from modules.hardware import HardwareModule
 from subsystems.arm import Arm
@@ -50,16 +53,19 @@ class DashboardModule(Module):
         putCommandOnDashboard("Arm", Arise(hardware.arm))
         putCommandOnDashboard("Arm", Descend(hardware.arm))
         putCommandOnDashboard("Arm", Release(hardware.arm))
+        putCommandOnDashboard("Arm", Maintain(hardware.arm))
         """
         Grabber
         """
         putCommandOnDashboard("Grabber", Grab(hardware.grabber))
         putCommandOnDashboard("Grabber", Ungrab(hardware.grabber))
+        putCommandOnDashboard("Grabber", MaintainGrab(hardware.grabber))
 
         """
-        Hugger
+        Slider
         """
-
+        putCommandOnDashboard("Slider", SlideLeft(hardware.slider))
+        putCommandOnDashboard("Slider", SlideRight(hardware.slider))
         """
         Funnel
         """
