@@ -10,13 +10,12 @@ class Arise(Command):
 
     def initialize(self):
         pass
-    def execute(self):
-        self._arm.rise()
 
+    def execute(self):
+        self._arm.move_up()
 
     def isFinished(self) -> bool:
-        return  self._arm.switch_up.isPressed()
-
+        return self._arm.is_up()
 
     def end(self, interrupted: bool) -> None:
-        self._arm.maintain_arm()
+        self._arm.stop()

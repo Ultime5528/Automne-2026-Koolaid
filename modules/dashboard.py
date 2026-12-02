@@ -7,9 +7,9 @@ from pathplannerlib.path import PathPlannerPath
 from wpilib import SmartDashboard
 from wpimath.geometry import Pose2d
 
-
-
+from commands.arm.maintain import Maintain
 from commands.grabber.grab import Grab
+from commands.grabber.maintain_grab import MaintainGrab
 from commands.grabber.ungrab import Ungrab
 from commands.arm.arise import Arise
 from commands.arm.descend import Descend
@@ -28,7 +28,6 @@ class DashboardModule(Module):
     def __init__(
         self,
         hardware: HardwareModule,
-
         module_list: ModuleList,
     ):
         super().__init__()
@@ -36,7 +35,6 @@ class DashboardModule(Module):
         self._module_list = module_list
         self.setupCopilotCommands(hardware)
         self.setupCommands(hardware)
-
 
     def setupCopilotCommands(self, hardware: HardwareModule):
         pass
@@ -53,12 +51,13 @@ class DashboardModule(Module):
         putCommandOnDashboard("Arm", Arise(hardware.arm))
         putCommandOnDashboard("Arm", Descend(hardware.arm))
         putCommandOnDashboard("Arm", Release(hardware.arm))
+        putCommandOnDashboard("Arm", Maintain(hardware.arm))
         """
         Grabber
         """
         putCommandOnDashboard("Grabber", Grab(hardware.grabber))
         putCommandOnDashboard("Grabber", Ungrab(hardware.grabber))
-
+        putCommandOnDashboard("Grabber", MaintainGrab(hardware.grabber))
 
         """
         Slider
@@ -69,16 +68,13 @@ class DashboardModule(Module):
         Feeder
         """
 
-
         """
         Pivot
         """
 
-
         """
         Group
         """
-
 
     def robotInit(self) -> None:
         for subsystem in self._hardware.subsystems:
@@ -86,7 +82,6 @@ class DashboardModule(Module):
 
         for module in self._module_list.modules:
             Logger.getInstance().addLoggable(module)
-
 
         wpilib.SmartDashboard.putData(
             "CommandScheduler", CommandScheduler.getInstance()
