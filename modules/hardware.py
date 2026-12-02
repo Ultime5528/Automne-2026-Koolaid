@@ -1,6 +1,8 @@
 import commands2
 from wpilib import PowerDistribution
 
+from commands.drivetrain.drive import Drive
+from subsystems.drivetrain import Drivetrain
 from subsystems.funnel import Funnel
 from commands.arm.maintain import Maintain
 from commands.grabber.maintain_grab import MaintainGrab
@@ -24,9 +26,11 @@ class HardwareModule(Module):
         self.grabber.setDefaultCommand(MaintainGrab(self.grabber))
         self.slider = self.addSubsystem(Slider())
         self.funnel = self.addSubsystem(Funnel())
+        self.drivetrain = self.addSubsystem(Drivetrain())
 
         self.arm = self.addSubsystem(Arm())
         self.arm.setDefaultCommand(Maintain(self.arm))
+        self.drivetrain.setDefaultCommand(Drive(self.drivetrain, self.controller))
         self.pdp = PowerDistribution()
 
     def addSubsystem[T: Subsystem](self, subsystem: T) -> T:
