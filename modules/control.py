@@ -7,7 +7,6 @@ class ControlModule(Module):
     def __init__(
         self,
         hardware: HardwareModule,
-
     ):
         super().__init__()
 
