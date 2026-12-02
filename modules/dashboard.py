@@ -14,6 +14,8 @@ from commands.grabber.ungrab import Ungrab
 from commands.arm.arise import Arise
 from commands.arm.descend import Descend
 from commands.arm.release import Release
+from commands.slider.slide_left import SlideLeft
+from commands.slider.slide_right import SlideRight
 from commands.guide import ManualMoveGuide, ResetGuide, MoveGuide
 from modules.hardware import HardwareModule
 from subsystems.arm import Arm
@@ -58,9 +60,10 @@ class DashboardModule(Module):
         putCommandOnDashboard("Grabber", MaintainGrab(hardware.grabber))
 
         """
-        Hugger
+        Slider
         """
-
+        putCommandOnDashboard("Slider", SlideLeft(hardware.slider))
+        putCommandOnDashboard("Slider", SlideRight(hardware.slider))
         """
         Feeder
         """

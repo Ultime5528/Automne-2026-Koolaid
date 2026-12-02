@@ -5,7 +5,6 @@ import ports
 from ultime.subsystem import Subsystem
 from ultime.autoproperty import autoproperty
 
-from ultime.subsystem import Subsystem
 from ultime.switch import Switch
 
 
