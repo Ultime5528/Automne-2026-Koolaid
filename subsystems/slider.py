@@ -10,8 +10,8 @@ from ultime.switch import Switch
 
 
 class Slider(Subsystem):
-    speed_left = autoproperty(10.5)
-    speed_right = autoproperty(10.0)
+    speed_left = autoproperty(0.1)
+    speed_right = autoproperty(-0.1)
 
     def __init__(self):
         super().__init__()

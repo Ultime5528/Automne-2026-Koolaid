@@ -10,8 +10,8 @@ from ultime.switch import Switch
 
 
 class Arm(Subsystem):
-    speed_down = autoproperty(10.5)
-    speed_up = autoproperty(10.0)
+    speed_down = autoproperty(0.1)
+    speed_up = autoproperty(-0.1)
     speed_maintain = autoproperty(0.06)
 
     def __init__(self):
