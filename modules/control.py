@@ -1,3 +1,4 @@
+from commands.funnel.open import OpenFunnel
 from modules.hardware import HardwareModule
 from ultime.module import Module
 
@@ -8,6 +9,8 @@ class ControlModule(Module):
         hardware: HardwareModule,
     ):
         super().__init__()
+
+        hardware.controller.button(6).onTrue(OpenFunnel(hardware.funnel))
 
         # """
         # Pilot's buttons

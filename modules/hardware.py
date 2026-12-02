@@ -1,6 +1,7 @@
 import commands2
 from wpilib import PowerDistribution
 
+from subsystems.funnel import Funnel
 from commands.arm.maintain import Maintain
 from commands.grabber.maintain_grab import MaintainGrab
 from subsystems.grabber import Grabber
@@ -22,6 +23,7 @@ class HardwareModule(Module):
         self.grabber = self.addSubsystem(Grabber())
         self.grabber.setDefaultCommand(MaintainGrab(self.grabber))
         self.slider = self.addSubsystem(Slider())
+        self.funnel = self.addSubsystem(Funnel())
 
         self.arm = self.addSubsystem(Arm())
         self.arm.setDefaultCommand(Maintain(self.arm))

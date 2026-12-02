@@ -17,6 +17,9 @@ class CAN(Immutable):
     slide_motor = 2
     grabber_motor = 3
 
+class PWM(Immutable):
+    grabber_motor = 1
+    funnel_servo = 2
 
 class PWM(Immutable): ...
 
