@@ -13,7 +13,7 @@ class Drive(Command):
         self.addRequirements(self._drivetrain)
 
     def execute(self):
-        self._drivetrain.drive(-self._joystick.getRawAxis(1))
+        self._drivetrain.drive(-0.3*self._joystick.getRawAxis(1))
 
     def isFinished(self) -> bool:
         return False

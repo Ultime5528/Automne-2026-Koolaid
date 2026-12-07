@@ -10,9 +10,9 @@ from ultime.switch import Switch
 
 
 class Arm(Subsystem):
-    speed_down = autoproperty(0.1)
-    speed_up = autoproperty(-0.1)
-    speed_maintain = autoproperty(0.06)
+    speed_down = autoproperty(-0.3)
+    speed_up = autoproperty(0.15)
+    speed_maintain = autoproperty(-0.0)
 
     def __init__(self):
         super().__init__()
@@ -20,7 +20,7 @@ class Arm(Subsystem):
         self._motor = rev.SparkFlex(
             ports.CAN.arm_motor, rev.SparkFlex.MotorType.kBrushless
         )
-        self._switch_up = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_up)
+        self._switch_up = Switch(Switch.Type.NormallyClosed, ports.DIO.arm_switch_up)
         self._switch_down = Switch(Switch.Type.NormallyOpen, ports.DIO.arm_switch_down)
 
     def move_up(self):

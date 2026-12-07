@@ -20,11 +20,10 @@ class ControlModule(Module):
 
         hardware.controller.rightBumper().onTrue(OpenFunnel(hardware.funnel))
         hardware.controller.leftBumper().onTrue(CloseFunnel(hardware.funnel))
-        hardware.controller.b().whileTrue(SlideRight(hardware.slider))
-        hardware.controller.x().whileTrue(SlideLeft(hardware.slider))
-        hardware.controller.povRight().onTrue(Grab(hardware.grabber))
-        hardware.controller.povLeft().onTrue(Ungrab(hardware.grabber))
-        hardware.controller.a().onTrue(MaintainGrab(hardware.grabber))
+        hardware.controller.povRight().whileTrue(SlideRight(hardware.slider))
+        hardware.controller.povLeft().whileTrue(SlideLeft(hardware.slider))
+        hardware.controller.b().onTrue(Grab(hardware.grabber))
+        hardware.controller.x().onTrue(Ungrab(hardware.grabber))
         hardware.controller.povUp().onTrue(Arise(hardware.arm))
         hardware.controller.povDown().onTrue(Descend(hardware.arm))
 

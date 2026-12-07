@@ -15,7 +15,7 @@ Order port numbers, ex:
 class CAN(Immutable):
     arm_motor = 1
     slide_motor = 2
-    grabber_motor = 3
+    grabber_motor = 10
 
 class PWM(Immutable):
     drivetrain_motor_back_right = 2
@@ -25,9 +25,9 @@ class PWM(Immutable):
     funnel_servo = 4
 
 class DIO(Immutable):
-    arm_switch_up = 1
+    arm_switch_up = 9
     arm_switch_down = 2
-    grab_switch = 3
+    grab_switch = 6
     drivetrain_encodor_a = 4
     drivetrain_encoder_b = 5
 

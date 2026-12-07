@@ -10,9 +10,9 @@ from ultime.switch import Switch
 
 
 class Grabber(Subsystem):
-    speed_grab = autoproperty(0.2)
-    speed_ungrab = autoproperty(-0.1)
-    speed_maintain = autoproperty(0.06)
+    speed_grab = autoproperty(0.1)
+    speed_ungrab = autoproperty(-0.5)
+    speed_maintain = autoproperty(0.05)
 
     def __init__(self):
         super().__init__()

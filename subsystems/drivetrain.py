@@ -23,7 +23,11 @@ class Drivetrain(Subsystem):
 
     def logValues(self):
         super().logValues()
-        self.log("distance",self.getDistance())
+        self.log("Distance",self.getDistance())
+        self.log("output_front_right",self._motor_front_right.get())
+        self.log("output_front_left",self._motor_front_left.get())
+        self.log("output_back_right",self._motor_back_right.get())
+        self.log("output_back_left",self._motor_back_left.get())
 
     def drive(self, speed):
         self._motor_front_left.set(speed)
