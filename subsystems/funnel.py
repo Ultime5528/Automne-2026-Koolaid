@@ -7,7 +7,7 @@ from ultime.subsystem import Subsystem
 
 class Funnel(Subsystem):
 
-    angle_close = autoproperty(280.0)
+    angle_close = autoproperty(180.0)
     angle_open = autoproperty(0.0)
 
     def __init__(self):

@@ -26,6 +26,7 @@ class ControlModule(Module):
         hardware.controller.x().onTrue(Ungrab(hardware.grabber))
         hardware.controller.povUp().onTrue(Arise(hardware.arm))
         hardware.controller.povDown().onTrue(Descend(hardware.arm))
+        hardware.controller.a().onTrue(MaintainGrab(hardware.grabber))
 
 
         # """

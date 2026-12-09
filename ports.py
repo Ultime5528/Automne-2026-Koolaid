@@ -26,7 +26,7 @@ class PWM(Immutable):
 
 class DIO(Immutable):
     arm_switch_up = 9
-    arm_switch_down = 2
+    arm_switch_down = 7
     grab_switch = 6
     drivetrain_encodor_a = 4
     drivetrain_encoder_b = 5
